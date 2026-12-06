@@ -4,13 +4,13 @@ Newest entry first. One entry per session, added at "wrap up" (see `CLAUDE.md`).
 
 ## 2026-12-06 — PR #9 merged; legend autocount on the branch, waiting on a hand count
 
-**Merged today:** #9 (these project docs). **On branch `ccr-e8c0892e-w7l1b4`, not yet a PR** (merged up to `main` after #9): legend autocount v1 — `legendReader.ts`, `LegendReview.jsx`, `LegendStep.jsx`; symbol search in a worker (`symbol.worker.js`); the `labelPlacements` freeze fix (a real power plan went from over 5 minutes to 26 ms); sheet numbers like `PRJ01-E-E-142-4` and `E0-000`, "Sheet Title/Number" captions, four-line titles. 1778 tests (1775 pass, 3 skipped) under `npm run check` before the merge with `main`.
+**Merged today:** #9 (these project docs; opened by another session, merged on the estimator's word). **On branch `ccr-e8c0892e-w7l1b4`, not yet a PR** (merged up to `main` after #9): legend autocount v1 — `legendReader.ts`, `LegendReview.jsx`, `LegendStep.jsx`; symbol search in a worker (`symbol.worker.js`); the `labelPlacements` freeze fix (a real power plan went from over 5 minutes to 26 ms); sheet numbers like `PRJ01-E-E-142-4` and `E0-000`, "Sheet Title/Number" captions, four-line titles. 1778 tests (1775 pass, 3 skipped) under `npm run check` before the merge with `main`.
 
 **Verified on the estimator's real sheets (kept out of the repo):** a hospital symbols sheet's Receptacles section read 39 items (Emergency | Normal named right); "Duplex receptacle 120V — Normal" proposed a plan copy at 79% and counted 55 across two E sheets in 13 s with the page responsive; sheet names read correctly on all six sheets sent.
 
 **Not right yet:** the engine matches lines, not fills, so solid (Emergency) and open (Normal) symbols are confused — the 55 above are likely the solid ones. Not tested: chest matching for legend rows (not built), letter modifiers on plan copies, existing devices as separate items (not built).
 
-**Waiting on the estimator:** a hand count of three zones on the power plan (PDF sent 2026-12-06), ideally Bluebeam count markups, unflattened, one subject per item.
+**Waiting on the estimator:** a hand count of three zones on the power plan (PDF sent 2026-12-06), ideally Bluebeam count markups, unflattened, one subject per item. Also unanswered from this session: ConEst vs Accubid names, whether to keep the company name in the public repo, whether Netlify shows the merges as Published, and the overlay colors / addendum format for step 12.
 
 **Next session:** fill-aware matching (PLAN step 2), then the comparison table against the hand count, then PR. After that, PLAN steps 11 and 12 (scale areas, addendum versions), then step 1.
 

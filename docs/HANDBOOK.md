@@ -76,6 +76,7 @@ Waves 1–4, the raceway builder, the tool chest, steps 1–2 of the LiveCount-s
 - **At a low threshold the symbol engine accepts one symbol under two turns.** Always pass finds through `collapseFinds` (`sweepReview.js`); it took a 2-page test from 9 to 17 before it existed.
 - **Never run the symbol engine or label reading on the page for a whole sheet.** Search goes through `symOn` (the worker); `labelPlacements`' leader chase once froze a real E sheet for minutes until it was bounded (`LEADER_MAX_FRONTIER`, `LEADER_TOKEN_REACH_PX`).
 - **Legend-to-plan matching is weak; plan-seeded matching is strong.** Legend symbols are clean, plan copies are crowded. Fills aren't in fingerprints yet, so solid and open variants confuse each other.
+- **PDF pages can be stored rotated** (a real power plan carries `/Rotate 180`). Anything that writes onto a page with pdf-lib must convert on-screen coordinates (for 180°: x → W − x, y-down → y-up unchanged), or zones land on the wrong side.
 - **OCR on ruled tables needs help** (erase the rules, read per-column strips, a single-line second look on gray, circuit numbers as a grid). Whole-region Tesseract is mostly garbage. Each new panel-schedule template can fail at the header: test real sheets from different engineers.
 - **`mcp/` dependencies aren't installed** in this checkout. For an MCP edit, syntax-check with esbuild and follow AGENTS.md's doc-sync list. The Wave 1 `mcp/src/session.ts` mirrors only `PALETTE`.
 
@@ -135,6 +136,8 @@ Selectors that took effort to find:
 - Guessed GitHub owner `tyjohnson090712`; it's `tyjohn090712`.
 - Assumed existing circuits could be separated from new ones on a TI; they can't.
 - Defaulted to a database when a labeled tool chest was the right size.
+- Committed real project identifiers (sheet and equipment tag numbers from a bid set) in tests and comments; scrubbed a commit later, but they stay in that branch's history. Scan every diff for project names before the first commit, not after.
+- Planned from `main` alone: PR #9's plan called legend autocount "not started" while it was built on an unmerged branch. Check unmerged branches, not just open PRs.
 
 ## 8. State
 
@@ -143,7 +146,7 @@ Lives in [`PROGRESS.md`](PROGRESS.md): newest entry first, one entry per session
 ## 9. Session start checklist
 
 1. Read this file, then the top entry of PROGRESS.md and the first open step in PLAN.md.
-2. `git fetch origin && git status && git log --oneline -5`; check which PRs are open before building.
+2. `git fetch origin && git status && git log --oneline -5`; check which PRs are open **and which branches hold unmerged work** (`git log origin/main..origin/<branch>`) before building or planning.
 3. Get Node 24 and `npm ci` (section 5).
 4. Build on the session's branch; for any behavior change update README, `USER_GUIDE.md`, `CHANGELOG.md`, and ELECTRICAL_FORK.md together.
 5. `npm run check` before pushing; verify the changed flow in the production build.
