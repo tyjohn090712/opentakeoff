@@ -1,14 +1,14 @@
 # This fork: electrical-only
 
-> New session? Start with [`FORK_HANDBOOK.md`](FORK_HANDBOOK.md) (who this is for, decisions, workflow, traps). This file is the plan of record: what's built, what the real sheets taught, and what's next.
+> New session? Start with [`HANDBOOK.md`](HANDBOOK.md) (who this is for, decisions, workflow, traps). This file is the **build record**: what each wave built and what the real sheets taught. Remaining work is in [`PLAN.md`](PLAN.md) only; where a "not done" or "next" note below disagrees with it, PLAN.md wins.
 
-`tyjohn090712/opentakeoff`, forked from `Kentucky-ai/opentakeoff` `main` (2026-08-30). Upstream is a flooring takeoff engine; this fork commits to electrical only rather than staying generic/multi-trade. This doc is the plan — update it as waves land.
+`tyjohn090712/opentakeoff`, forked from `Kentucky-ai/opentakeoff` `main` (2026-08-30). Upstream is a flooring takeoff engine; this fork commits to electrical only rather than staying generic/multi-trade. Update this doc as waves land.
 
 ## The one thing that makes this tractable
 
 The engine's "condition" object — `{ finish_tag, color, hatch, waste_pct, multiplier, materials[] }` — is not flooring-specific in structure, only in the *seed data* it ships with. `finish_tag` is threaded as a field name through the whole engine, especially `mcp/src/session.ts` (4,000+ lines — the core takeoff session logic). **Don't rename that field.** It's just a string key; `"REC-20"` or `"EMT-BRANCH"` is as valid a value as `"CPT-1"`. A global rename buys nothing (it's internal) and costs the ability to pull upstream engine fixes.
 
-Materials have a `basis`: `"area"` (default), `"linear"`, `"count"`, or `"seam_lf"` — order qty = measured-in-that-basis ÷ `per`, rounded up. A condition's own `×N multiplier` scales every quantity on that condition, including every linear-basis material line, *before* the ÷ per happens (`totals.js` `conditionTotals`) — that's the mechanism Wave 1 uses for conductor count on a raceway run, not a new tool.
+Materials have a `basis`: `"area"` (default), `"linear"`, `"count"`, or `"seam_lf"` — order qty = measured-in-that-basis ÷ `per`, rounded up. A condition's own `×N multiplier` scales every quantity on that condition, including every linear-basis material line, *before* the ÷ per happens (`totals.js` `conditionTotals`) — Wave 1 used that for conductor count on a raceway run, which was wrong (it scales the conduit too); the count now rides the wire line's own `mult`. See the raceway builder below.
 
 Second asset worth knowing up front: `web/src/lib/symbolsweep.ts` — the "mark one device, count every instance" tool — is pure geometric pattern matching over vector line segments, already trade-agnostic. Its own doc comments cite counting **receptacles** as a real benchmark case. Device counting already exists; what's missing is an electrical symbol library and a workflow around it (Wave 2).
 
@@ -83,7 +83,7 @@ From the estimator (mostly tenant improvements), in their words, condensed:
 - **Panels and gear:** breakers come pre-installed in the vendor's lump-sum package. The deliverable is a **bullet list of panels and gear to take off, by floor and area**; breaker detail only for **loose breakers**, carried as a **budget** unless the plan or spec shows them — then only what's shown.
 - **Items are Accubid-style assemblies** (raceway size × conductors × substrate), because a different vocabulary is another learning curve.
 
-Next, in order: (1) match item names to the estimating system's (MC cable and the tool chest are in); (2) suggested raceway configuration per circuit (breaker size, poles → wire; 3 circuits per HR) and a homerun checklist from the imported schedules; (3) a per-panel "breakers: in vendor package / loose" setting, default package; (4) the panel and gear list by floor and area, from a header-only read; (5) matching plan circuit tags to schedule rows (text-layer plans only). The OTS zone split (auto-split a run into EMT inside OTS zones, MC outside) is optional now that homeruns are always conduit.
+What comes next, in order, is in [`PLAN.md`](PLAN.md).
 
 ## Wave 4 — panel schedule import — DONE (`claude/stoic-galileo-er1wci`)
 
@@ -107,7 +107,7 @@ Not done / next:
 - **Scanned/flattened version of that template — done on a clean raster of the real sheet** (all five panels exact, nothing withheld, after two bugs it exposed: a dash-filled "CIRCUIT SIZE" column taken for POLES, and a breaker size re-read once per description line of a merged cell). Still to try: a *physically* scanned copy (skew, noise) of it. OCR confuses `O`/`0` in panel names — the name is editable in the dialog.
 - **One marquee, many panels**: a sheet usually carries 4–6 panels; today it's one box per panel (the tool stays armed between them).
 - **Highlight the source row** on the sheet from the dialog (the region and row y are already stored).
-- **Feeder / homerun link**: panel ↔ raceway runs and fixture counts by circuit — the bridge to Wave 3.2. See "How this estimator works" below for what it has to respect.
+- **Feeder / homerun link**: panel ↔ raceway runs and fixture counts by circuit — the bridge to Wave 3.2. See "How this estimator works" above for what it has to respect.
 
 ## Wave 5 — materials/waste model rework
 
@@ -125,10 +125,6 @@ Not done / next:
 - `cd web && npm run check` before calling anything done.
 - Touching the MCP server specifically drifts 4 extra files independently (`AGENTS.md` names them) — check before assuming a tool change is complete.
 
-## Suggested order
+## Order of work
 
-1. Wave 1 — done.
-2. Wave 2 — device counting workflow, mostly using what exists.
-3. Wave 3.1 — raceway-as-linear-condition, reuses existing math.
-4. Wave 4 — panel schedule import — done (text layer + on-device OCR).
-5. Wave 3.2 — real circuit-tracing tool, only once 1–4 are in daily use.
+See [`PLAN.md`](PLAN.md).
