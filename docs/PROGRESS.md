@@ -20,7 +20,7 @@ Newest entry first. One entry per session, added at "wrap up" (see `CLAUDE.md`).
 **Next session, first thing (the estimator asked for this):** before building, ask them the open questions **one at a time**, one per message, waiting for each answer and recording it (HANDBOOK section 2, PLAN.md) before the next. In order:
 
 1. Which file is the "model file" for the shape of these docs (the placeholder was never filled in)? **Answered 2026-12-06: none; keep the current layout.**
-2. `AGENTS.md` is upstream's and wrong for the fork in places (canonical repo, production URL, protected `main`, CI). Leave it, or trim it?
+2. `AGENTS.md` is upstream's and wrong for the fork in places (canonical repo, production URL, protected `main`, CI). Leave it, or trim it? **Answered 2026-12-06: leave it; the banner and the handbook override it.**
 3. Is `docs/ESTIMATING_ROADMAP.md` (upstream's pricing and kits plan) out of scope?
 4. Is the move to ConEst still on, or should item names target Accubid?
 5. The repo is public and the handbook names their employer and role. Keep, or remove the company name?
