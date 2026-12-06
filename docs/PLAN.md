@@ -19,7 +19,7 @@ Each step is done when: `npm run check` is green, the flow is exercised in the p
 
 ## Blocked (waiting on something outside the repo)
 
-- **B1. Match item names to ConEst.** Needs ConEst access or a sample of its item names. `racewayName` in `web/src/lib/raceway.ts` is the one place to change.
+- **B1. Accubid-style item names.** Not an exact match to any system (2026-12-06): the goal is a standalone takeoff platform whose names follow Accubid's conventions. Needs a sample of Accubid item or assembly names (conduit, MC, wire, devices) to copy the convention from. `racewayName` in `web/src/lib/raceway.ts` is the one place to change.
 - **B2. Est. code pick-list import.** Needs an export of the estimating system's item or assembly list. Read-only pick list into the Est. code column.
 - **B3. Physically scanned panel schedule** (skew, noise) of the `OCP SIZE` template. Needs a real scanned copy.
 
@@ -47,4 +47,4 @@ Each one changes a step above; none blocks step 1.
 4. Should conduit lengths carry line waste, like wire and MC do? (Today: no.)
 5. Must a project be shared between estimators? (Today: one project per browser.)
 6. Your own device list: candela variants, fixture types by schedule letter (feeds step 8).
-7. ConEst access and item names (unblocks B1 and B2).
+7. A sample of Accubid item names (unblocks B1), and whether ConEst or Accubid can export an item list (unblocks B2). Names no longer need to match ConEst (2026-12-06).

@@ -22,7 +22,7 @@ Newest entry first. One entry per session, added at "wrap up" (see `CLAUDE.md`).
 1. Which file is the "model file" for the shape of these docs (the placeholder was never filled in)? **Answered 2026-12-06: none; keep the current layout.**
 2. `AGENTS.md` is upstream's and wrong for the fork in places (canonical repo, production URL, protected `main`, CI). Leave it, or trim it? **Answered 2026-12-06: leave it; the banner and the handbook override it.**
 3. Is `docs/ESTIMATING_ROADMAP.md` (upstream's pricing and kits plan) out of scope? **Answered 2026-12-06: keep it; added to PLAN.md as L5.**
-4. Is the move to ConEst still on, or should item names target Accubid?
+4. Is the move to ConEst still on, or should item names target Accubid? **Answered 2026-12-06: neither exactly. The goal is a new takeoff platform; names follow Accubid's conventions (preferred). HANDBOOK section 2 and PLAN B1 updated.**
 5. The repo is public and the handbook names their employer and role. Keep, or remove the company name?
 6. Does the Netlify dashboard show Published for the 2026-11-15 merge?
 7. Is the step order in PLAN.md right?
