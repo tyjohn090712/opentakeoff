@@ -17,4 +17,15 @@ Newest entry first. One entry per session, added at "wrap up" (see `CLAUDE.md`).
 
 **Not verified:** that merging to `main` publishes the Netlify site (never seen the dashboard); the app itself wasn't opened in a browser this session (no app code changed).
 
-**Next session:** PLAN.md step 1 (layout step 3), unless the estimator reorders the plan. Seven questions for them are at the end of PLAN.md.
+**Next session, first thing (the estimator asked for this):** before building, ask them the open questions **one at a time**, one per message, waiting for each answer and recording it (HANDBOOK section 2, PLAN.md) before the next. In order:
+
+1. Which file is the "model file" for the shape of these docs (the placeholder was never filled in)?
+2. `AGENTS.md` is upstream's and wrong for the fork in places (canonical repo, production URL, protected `main`, CI). Leave it, or trim it?
+3. Is `docs/ESTIMATING_ROADMAP.md` (upstream's pricing and kits plan) out of scope?
+4. Is the move to ConEst still on, or should item names target Accubid?
+5. The repo is public and the handbook names their employer and role. Keep, or remove the company name?
+6. Does the Netlify dashboard show Published for the 2026-11-15 merge?
+7. Is the step order in PLAN.md right?
+8–14. The seven questions at the end of PLAN.md, in that order.
+
+Then PLAN.md step 1 (layout step 3), unless they reorder the plan.
