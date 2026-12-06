@@ -1,8 +1,8 @@
-# Fork handbook — read this first, every session
+# Handbook — read this first, every session
 
-This is `tyjohn090712/opentakeoff`, an **electrical-only fork** of `Kentucky-ai/opentakeoff` (a client-only React PDF takeoff app). Sessions start with no memory of earlier ones. This file is the memory: who the work is for, what's decided, how this environment works, and what has already gone wrong. The plan of record is [`ELECTRICAL_FORK.md`](ELECTRICAL_FORK.md); [`../AGENTS.md`](../AGENTS.md) is the upstream repo map. Where AGENTS.md disagrees about shipping, deploy, or CI, **this file wins for the fork**.
+This is `tyjohn090712/opentakeoff`, an **electrical-only fork** of `Kentucky-ai/opentakeoff` (a client-only React PDF takeoff app). Sessions start with no memory of earlier ones. This file is the memory: who the work is for, what's decided, how this environment works, and what has already gone wrong. Three files sit beside it: [`PLAN.md`](PLAN.md) is the remaining work as numbered steps, [`PROGRESS.md`](PROGRESS.md) is the dated log of where things stand, and [`ELECTRICAL_FORK.md`](ELECTRICAL_FORK.md) is the build record (what each wave built and what the real sheets taught). [`../AGENTS.md`](../AGENTS.md) is the upstream repo map. Where AGENTS.md disagrees about shipping, deploy, or CI, **this file wins for the fork**.
 
-Keep it true. When a PR opens or merges, a decision changes, or you hit a new trap, update the right section in the same change.
+Keep it true. When a decision changes or you hit a new trap, update the right section in the same change. PR and test state goes in PROGRESS.md, not here.
 
 ## 1. Who this is for
 
@@ -24,7 +24,7 @@ They write tersely, in trade shorthand. Don't ask them to restate context that's
 
 ## 2. Decisions already made (don't re-ask)
 
-From the estimator, condensed; the longer version is "How this estimator works" in ELECTRICAL_FORK.md.
+From the estimator, condensed; the longer version is "How this estimator works" in ELECTRICAL_FORK.md. Questions still open with them are listed at the end of PLAN.md.
 
 - **Every circuit on a TI is new** branch wiring and conduit. They can't know what survives. Existing breakers may stay. So there is no new/existing flag. The **plan's homerun tags** decide which circuits are in scope, not the panel schedule.
 - **Wiring method:** MC in walls and overhead through non-OTS ceilings; EMT in OTS spaces and for **all homeruns**; always spec-driven (spec overrides). Pick the condition when tracing. No global switch.
@@ -40,7 +40,7 @@ From the estimator, condensed; the longer version is "How this estimator works" 
 
 ## 3. What exists (and where)
 
-Waves 1–4, the raceway builder, the tool chest, and steps 1–2 of the LiveCount-style picking work are built. Details, lessons, and open items are in ELECTRICAL_FORK.md.
+Waves 1–4, the raceway builder, the tool chest, steps 1–2 of the LiveCount-style picking work, "number - title" sheet names, and the per-symbol autocount pass are built and merged. Details and lessons are in ELECTRICAL_FORK.md.
 
 | Capability | Code |
 |---|---|
@@ -53,7 +53,7 @@ Waves 1–4, the raceway builder, the tool chest, and steps 1–2 of the LiveCou
 | Item list (left), item search (`Space`), item arms its tool, run points / adders / `G` jumps | `components/ItemList.jsx`, `components/QuickPick.jsx`, `chest.js` (`quickPickResults`, `conditionMeasure`), `runPoints.js`, `components/RunMarks.jsx` |
 | Tests (synthetic data only) | `web/test/{panelSchedule,panelRaster,panelSchedules,raceway,chest}.test.ts` |
 
-**Not built yet** (see "Next, in order" in ELECTRICAL_FORK.md): layout step 3 (section 2), ConEst-name matching, suggested raceway config per circuit and a homerun checklist, the per-panel "breakers: in vendor package / loose" setting, the panel and gear list by floor and area, circuit-tag matching, chest CSV import/export, the Est. code pick-list import. **Deliberately not built:** an NEC conduit-fill check (the Chapter 9 tables couldn't be verified against the code text; a quietly wrong check is worse than none).
+**Not built yet:** see [`PLAN.md`](PLAN.md); it is the only list of remaining work. **Deliberately not built:** an NEC conduit-fill check (the Chapter 9 tables couldn't be verified against the code text; a quietly wrong check is worse than none).
 
 ## 4. Traps in the code (each one cost real time)
 
@@ -79,7 +79,7 @@ Waves 1–4, the raceway builder, the tool chest, and steps 1–2 of the LiveCou
 **Environment.**
 - Default Node is 22; the repo needs **24** (`web/.nvmrc`). In a fresh container: `export PATH="$(dirname "$(npx -y -p node@24 -c 'which node')"):$PATH"`, then `cd web && npm ci`. Use `npm ci` (not `rm -rf node_modules`, which the sandbox blocks) and don't `pkill -f` a pattern that matches your own shell (use `pkill -f "[p]attern"`).
 - **`npm run check`** = typecheck + lint + tests + bench + build, exactly what CI runs. One lint warning (`TakeoffCanvas.jsx`, unused `eslint-disable`) is on `main` too. Single test file: `node --import tsx --test test/<file>.test.ts`. A new test should be shown failing without its fix.
-- **Session context.** The root `CLAUDE.md` imports `AGENTS.md` and this file, so both load into every Claude Code session at launch (cloud sessions clone `main`, so it reaches them once merged). Don't add a `CLAUDE.local.md`: it makes Claude stop reading `AGENTS.md` on its own. Imports count in full toward context; keep this file under about 200 lines. In a new session, `/context` or `/memory` should list both files.
+- **Session context.** The root `CLAUDE.md` imports `AGENTS.md` and this file, so both load into every Claude Code session at launch (cloud sessions clone `main`, so it reaches them once merged). `CLAUDE.md` also holds the "How we work" block (what "next step" and "wrap up" mean). PLAN.md and PROGRESS.md are not imported; read them when a step starts. Don't add a `CLAUDE.local.md`: it makes Claude stop reading `AGENTS.md` on its own. Imports count in full toward context; keep this file under about 200 lines. In a new session, `/context` or `/memory` should list both files.
 - Scratch work (harnesses, test PDFs, screenshots) goes in the scratchpad, **never in the repo**, and the scratchpad can be cleared, so anything worth keeping belongs in the repo.
 
 **Browser verification.** Playwright and Chromium are preinstalled: `require("playwright")` works anywhere and `chromium.launch()` needs no options. Verify against the production build, served the way Netlify serves it (the repo's `web/public/_headers` CSP matters for OCR: `worker-src 'self'`, `'wasm-unsafe-eval'`):
@@ -105,7 +105,7 @@ Selectors that took effort to find:
 - Real drawings for testing live only in the scratchpad (the Drive folder below). Tests use made-up names; scan a diff for project names before committing.
 
 **Git and GitHub.**
-- Develop on the branch the session names (it has been `claude/stoic-galileo-er1wci`, and `ccr-e8c0892e-w7l1b4`). There is **no `gh`** and the REST route is limited: load the GitHub tools with ToolSearch (`mcp__github__*`). The repo is **`tyjohn090712/opentakeoff`** (not `tyjohnson…`).
+- Develop on the branch the session names (a new `claude/…` name each session). GitHub access differs by session: some have had only the GitHub tools (`mcp__github__*`, loaded with ToolSearch), some only `gh api` (REST; `gh pr …` is refused). Try both before saying a PR can't be opened. The repo is **`tyjohn090712/opentakeoff`** (not `tyjohnson…`).
 - **Never force-push** (the classifier denies it). After a squash-merge the branch diverges from `main`. Restart it without force: `git fetch origin main claude/<branch> && git checkout -B claude/<branch> origin/main && git merge -s ours origin/claude/<branch>`, then commit and push normally.
 - Commits end with the `Co-Authored-By` and `Claude-Session` trailers the session gives. PR bodies follow `.github/PULL_REQUEST_TEMPLATE.md` and end with its attribution line. Squash-merge.
 - **Actions are off on the fork:** no checks run on PRs. Run `npm run check` yourself and say so in the PR.
@@ -131,20 +131,15 @@ Selectors that took effort to find:
 - Assumed existing circuits could be separated from new ones on a TI; they can't.
 - Defaulted to a database when a labeled tool chest was the right size.
 
-## 8. State (update when it changes)
+## 8. State
 
-| | |
-|---|---|
-| Merged to `main` | #3 Waves 2 and 3.1 · #4 panel schedule import · #5 `OCP SIZE` / no-POLES templates and two OCR fixes · #6 raceway builder (conduit and MC cable, line `mult` and `waste_pct`) · #7 tool chest, starter devices, Est. code column, this handbook |
-| Open, awaiting the estimator | #8 LiveCount-style steps 1–2, "number - title" sheet names, autocount options + breakout areas: the item list, `Space` item search, items arm their tool, counted / uncounted points, `G` jumps, adders (branch `ccr-e8c0892e-w7l1b4`) |
-| Tests | 1772 (3 skipped), all passing under `npm run check` |
-| Waiting on the estimator | Whether counted points should feed a separate count item and whether `Space` while counting should do anything but search; ConEst access and item names; confirmation that "SW duplex" means switched; their own device list (candela variants, fixture types); whether conduit lengths should carry waste; whether projects must be shared between estimators |
+Lives in [`PROGRESS.md`](PROGRESS.md): newest entry first, one entry per session (what merged, what's open, the test count, what was and wasn't verified). Remaining work and the questions waiting on the estimator live in [`PLAN.md`](PLAN.md). Don't keep a second copy here.
 
 ## 9. Session start checklist
 
-1. Read this file, then "Next, in order" in ELECTRICAL_FORK.md.
+1. Read this file, then the top entry of PROGRESS.md and the first open step in PLAN.md.
 2. `git fetch origin && git status && git log --oneline -5`; check which PRs are open before building.
 3. Get Node 24 and `npm ci` (section 5).
 4. Build on the session's branch; for any behavior change update README, `USER_GUIDE.md`, `CHANGELOG.md`, and ELECTRICAL_FORK.md together.
 5. `npm run check` before pushing; verify the changed flow in the production build.
-6. Update sections 2, 7 and 8 here before you finish.
+6. Wrap up (see `CLAUDE.md`): PROGRESS.md entry, PLAN.md step status, and sections 2, 4 and 7 here.
