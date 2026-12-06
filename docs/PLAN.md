@@ -29,6 +29,7 @@ Each step is done when: `npm run check` is green, the flow is exercised in the p
 - **L2. OTS zone split:** split a run into EMT inside OTS zones and MC outside. Optional now that homeruns are always conduit.
 - **L3. Saved symbol library** keyed to device types, so a symbol boxed once is reused across projects.
 - **L4. Feeder and homerun link:** panel ↔ raceway runs and fixture counts by circuit.
+- **L5. Pricing, kits and the estimate sheet** from upstream's [`ESTIMATING_ROADMAP.md`](ESTIMATING_ROADMAP.md) (item material and labor costs, reusable kits, a priced estimate with markup, a proposal PDF). The estimator chose to keep it (2026-12-06). Before building, settle how it sits beside "Not building: a price database" and the Est. code seam; the estimating system still owns prices.
 
 ## Not building
 
